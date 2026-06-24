@@ -26,10 +26,10 @@ pipeline {
 
     post {
         success {
-            // 3. 執行成功後，將產生的 CSV 檔案封存為 Artifact，顯示在 Jenkins UI 上供下載
+            // 3. 執行成功後，將產生的 CSV 檔案封存為 Artifact
             archiveArtifacts artifacts: '*.csv', allowEmptyArchive: false
         }
-        always {
+        cleanup {
             // 4. 清理工作目錄，避免殘留檔案影響下次建置 (視需求決定是否啟用)
             cleanWs()
         }
